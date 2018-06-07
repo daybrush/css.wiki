@@ -1,6 +1,6 @@
 egjs-infinitegrid 3.X과 react-infinitegrid 1.x 릴리즈를 하면서 처음 시도했던 status관리 방법을 공유합니다.
 
-### 기존 관리
+## 기존 관리
 ```js
 this._status.isProcesing = true;
 this._status.isProcesing = false;
@@ -27,10 +27,10 @@ infinitegrid 데이터처리 순서를 보면
 
 status관리에 있어 순서적으로 적용되고 있다.
 
-### 불편한 점?
+## 불편한 점?
 1. status 변수가 많아 지는 것 뿐이다(?)
 
-### 개선
+## 개선
 * status가 많아지고 비교문이 기하급수적으로 많아지는 것을 막고 통합하자는 생각을 했다.
 * java android를 하면서 생각난 flag방식을 도입했다.
 ```js
@@ -46,8 +46,11 @@ export const PROCESS = 4;
 export const LOADING_APPEND = 8;
 export const LOADING_PREPEND = 16;
 ```
-* flag 방식은 2진수를 사용하고 각각의 flag들은 서로 침범하지 않는다.
-* 오직 연산자를 이용해 flag를 활성화 / 비활성화 할 수 있다.
+flag 방식은 2진수를 사용하고 각각의 flag들은 서로 침범하지 않는다.
+오직 연산자를 이용해 flag를 활성화 / 비활성화 할 수 있다.
+
+### status 활성화
+APPEND와 PROCESS가 동시에 활성화 되었다.
 * 기존
 ```js
 isProcessing = true;
@@ -57,8 +60,8 @@ isAppend = true;
 ```js
 processing |= APPEND + PROCESS;
 ```
-* APPEND와 PROCESS가 동시에 활성화 되었다.
-* processing이 APPEND 상태인지 체크하는 비교문이다.
+### status 비교문
+processing이 APPEND 상태인지 체크하는 비교문이다.
 * 기존
 ```js
 if (isProcessing && isAppend) {}
