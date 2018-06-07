@@ -17,5 +17,16 @@ infinitegrid 데이터처리 순서를 보면
 1. Loading(data loading lock)
 2. append / prepend (add data lock)
 3. Processing(data processing lock)
-4. append, prepend, Processing (data processing unlock)
+4. append, prepend, Processing (add data, data processing unlock)
 5. Loading (data loading unlock)
+
+status관리에 있어 순서적으로 적용되고 있다.
+
+### 불편한 점?
+1. status 변수가 많아 지는 것 뿐이다.
+
+### 개선
+* java android를 하면서 생각난 flag방식을 도입했다.
+```js
+addFlags(ACTION_VIEW | ACTION_INTENT) // ex
+```
