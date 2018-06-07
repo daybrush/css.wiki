@@ -50,7 +50,6 @@ flag 방식은 2진수를 사용하고 각각의 flag들은 서로 침범하지 
 오직 연산자를 이용해 flag를 활성화 / 비활성화 할 수 있다.
 
 ### status 활성화
-APPEND와 PROCESS가 동시에 활성화 되었다.
 * 기존
 ```js
 isProcessing = true;
@@ -60,8 +59,20 @@ isAppend = true;
 ```js
 processing |= APPEND + PROCESS;
 ```
+or 연산자인 | 를 이용해 status를 활성화 시킬 수 있다.
+### status 비활성화
+* 기존
+```js
+isProcessing = false;
+isAppend = false;
+```
+* flag
+```js
+processing |= ~(APPEND + PROCESS);
+```
+1의 보수 ~ 연산자를 이용해 status를 비활성화 시킬 수 있다.
 ### status 비교문
-processing이 APPEND 상태인지 체크하는 비교문이다.
+processing이 APPEND 상태인지 확인하는 비교문이다.
 * 기존
 ```js
 if (isProcessing && isAppend) {}
@@ -70,3 +81,4 @@ if (isProcessing && isAppend) {}
 ```js
 if (processing & (PROCESS | APPEND) {}
 ```
+and 연산자인 &를 이용해 status가 활성화돼있는지 확인할 수 있다.
