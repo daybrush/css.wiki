@@ -14,8 +14,8 @@ this._status.isAppend = false;
 
 infinitegrid 데이터처리 순서를 보면
 
-1 Loading(data loading lock)
-2 append / prepend (add data lock)
-3 Processing(data processing lock)
-4 append, prepend, Processing (data processing unlock)
-5 Loading (data loading unlock)
+1. Loading(data loading lock)
+2. append / prepend (add data lock)
+3. Processing(data processing lock)
+4. append, prepend, Processing (data processing unlock)
+5. Loading (data loading unlock)
