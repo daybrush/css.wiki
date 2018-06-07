@@ -38,11 +38,32 @@ addFlags(ACTION_VIEW | ACTION_INTENT) // ex
 ```
 
 ### infinitegrid consts
-```
+```js
 export const DONE = 0;
 export const APPEND = 1;
 export const PREPEND = 2;
 export const PROCESS = 4;
 export const LOADING_APPEND = 8;
 export const LOADING_PREPEND = 16;
+```
+* flag 방식은 2진수를 사용하고 각각의 flag들은 서로 침범하지 않는다.
+* 오직 연산자를 이용해 flag를 활성화 / 비활성화 할 수 있다.
+* 기존
+```js
+isProcessing = true;
+isAppend = true;
+```
+* flag
+```js
+processing |= APPEND + PROCESS;
+```
+* APPEND와 PROCESS가 동시에 활성화 되었다.
+* processing이 APPEND 상태인지 체크하는 비교문이다.
+* 기존
+```js
+if (isProcessing && isAppend) {}
+```
+* flag
+```js
+if (processing & (PROCESS | APPEND) {}
 ```
