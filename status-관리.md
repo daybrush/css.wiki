@@ -6,27 +6,43 @@ this._status.isProcesing = true;
 this._status.isProcesing = false;
 this._status.isLoading = true;
 this._status.isLoading = false;
-this._status.isAppend = true;
-this._status.isAppend = false;
+this._status.isLoadingAppend = true;
+this._status.isLoadingAppend = false;
+this._status.isProcessingAppend = true;
+this._status.isProcessingAppend = false;
 ```
 기존 관리 방법은 status에 필요한 변수를 하나씩 추가하면서 썼다.
-로딩상태인가? 프로세싱 상태인가? append냐 / prepend냐 체크를 하는 변수가 3개가 추가 되었다.
+
+1. 프로세싱 상태인지, 프로세싱 상태이면 append냐, prepend인지 체크하기 위해서는 변수가 2개가 필요한다.
+2. 로딩 상태인지, 로딩 상태이면 append loading인지, prepend loading인지 체크하기 위해서는 마찬가지로 변수가 2개가 필요한다.
+3. 전부 끝났을 땐 isProcessing과 isLoading 둘 다 false이면 끝난다.
 
 infinitegrid 데이터처리 순서를 보면
 
-1. Loading(data loading lock)
-2. append / prepend (add data lock)
+1. Loading (append/prepend) (data loading lock)
+2. append / prepend (data adding lock)
 3. Processing(data processing lock)
-4. append, prepend, Processing (add data, data processing unlock)
+4. append, prepend, Processing (data adding, data processing unlock)
 5. Loading (data loading unlock)
 
 status관리에 있어 순서적으로 적용되고 있다.
 
 ### 불편한 점?
-1. status 변수가 많아 지는 것 뿐이다.
+1. status 변수가 많아 지는 것 뿐이다(?)
 
 ### 개선
+* status가 많아지고 비교문이 기하급수적으로 많아지는 것을 막고 통합하자는 생각을 했다.
 * java android를 하면서 생각난 flag방식을 도입했다.
 ```js
 addFlags(ACTION_VIEW | ACTION_INTENT) // ex
+```
+
+### infinitegrid consts
+```
+export const DONE = 0;
+export const APPEND = 1;
+export const PREPEND = 2;
+export const PROCESS = 4;
+export const LOADING_APPEND = 8;
+export const LOADING_PREPEND = 16;
 ```
