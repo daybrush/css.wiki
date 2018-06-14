@@ -121,3 +121,8 @@ if (processing === DONE && loading === DONE) {}
 if (processing === DONE) {}
 ```
 and 연산자인 &를 이용해 status가 활성화돼있는지 확인할 수 있다.
+
+
+## 단점
+* 연산이 많아질 수 있다.
+
